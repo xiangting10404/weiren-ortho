@@ -1,0 +1,173 @@
+/* 刷牙動畫 */
+#brushing {
+  width:100%;
+  max-width:620px;
+  margin:0 auto;
+  scroll-margin-top:84px;
+  color:#143951;
+  text-align:left;
+  line-height:1.55;
+  --brush-teal:#086e69;
+  --brush-sea:#143951
+}
+
+#brushing .brush-scene {
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:17px;
+  overflow:hidden;
+  background:#fff0ea
+}
+
+#brushing .brush-label {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:8px 0;
+  font-size:14px;
+  color:#486574;
+  line-height:1.45
+}
+
+#brushing button {
+  font:inherit;
+  box-sizing:border-box;
+  appearance:none;
+  min-width:0;
+  margin:0;
+  box-shadow:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  color:var(--brush-sea);
+  border:1px solid #c8deda;
+  border-radius:12px;
+  background:white;
+  touch-action:manipulation
+}
+
+#brushing button:focus-visible {
+  outline:3px solid #e77d62;
+  outline-offset:2px
+}
+
+#brushing .brush-motion {
+  flex:none;
+  padding:6px 10px;
+  gap:6px;
+  min-height:40px;
+  font-size:14px;
+  color:var(--brush-teal);
+  border-color:transparent;
+  background:#eef7f5;
+  font-weight:650
+}
+
+#brushing .brush-motion svg {
+  width:15px;
+  height:15px;
+  fill:currentColor
+}
+
+#brushing .brush-options {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:6px
+}
+
+#brushing .brush-option {
+  font-size:clamp(13px,3.6vw,16px);
+  font-weight:650;
+  line-height:1.35;
+  min-height:51px;
+  padding:7px 0;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  transition:background-color .18s,color .18s
+}
+
+#brushing .brush-num {
+  font:600 11px/1.3 ui-sans-serif,system-ui,sans-serif;
+  letter-spacing:.1em;
+  color:var(--brush-teal)
+}
+
+#brushing .brush-option[aria-pressed="true"] {
+  color:#fff;
+  background:var(--brush-teal);
+  border-color:var(--brush-teal)
+}
+
+#brushing .brush-option[aria-pressed="true"] .brush-num {
+  color:#c1f4e7
+}
+
+#brushing .brush-copy {
+  margin:12px 0 0;
+  font-size:16px;
+  line-height:1.65;
+  min-height:3.3em;
+  overflow-wrap:break-word
+}
+
+#brushing .brush-copy b {
+  color:var(--brush-teal);
+  font-weight:700
+}
+
+#brushing .brush-sweep {
+  animation:brush-sweep .86s ease-in-out infinite
+}
+
+#brushing .brush-angle {
+  display:none
+}
+
+#brushing[data-brush-step="1"] .brush-step1,#brushing[data-brush-step="2"] .brush-step2,#brushing[data-brush-step="3"] .brush-step3,#brushing[data-brush-step="4"] .brush-step4 {
+  display:inline
+}
+
+#brushing[data-brush-paused] .brush-sweep {
+  animation-play-state:paused
+}
+
+#brushing[data-brush-step="1"] .brush-sweep {
+  animation-name:brush-sweep-gum
+}
+
+@keyframes brush-sweep {
+  0%,100% {
+    transform:translateX(-11px)
+  }
+  50% {
+    transform:translateX(11px)
+  }
+}
+
+@keyframes brush-sweep-gum {
+  0%,100% {
+    transform:translateX(-7px)
+  }
+  50% {
+    transform:translateX(7px)
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  #brushing:not([data-brush-play]) .brush-sweep {
+    animation:none
+  }
+  #brushing .brush-option {
+    transition:none
+  }
+}
+
+@media (hover:hover) {
+  #brushing button:hover {
+    border-color:#086e69
+  }
+}

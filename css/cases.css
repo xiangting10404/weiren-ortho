@@ -1,0 +1,211 @@
+/* 案例卡片與角度選擇 */
+#smile-cards {
+  width:100%;
+  max-width:1080px;
+  margin:36px auto 0;
+  color:#3d5c73
+}
+
+#smile-cards .sc-tabs {
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin-bottom:30px
+}
+
+#smile-cards .sc-tabs button,#smile-cards .sc-more,#case-gallery .sc-back {
+  background:transparent;
+  color:#47667c;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  line-height:1.4;
+  text-decoration:none;
+  font-size:max(.87em,13px);
+  font-weight:500;
+  letter-spacing:.02em;
+  padding:8px 19px;
+  border:1px solid #c5d0d6;
+  border-radius:99px;
+  min-height:42px;
+  transition:color .18s,background .18s,border-color .18s;
+  white-space:nowrap
+}
+
+#smile-cards .sc-tabs button[aria-pressed=true] {
+  background:#66849a;
+  color:white;
+  border-color:#66849a
+}
+
+#smile-cards .sc-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px
+}
+
+#smile-cards .sc-case {
+  display:block;
+  overflow:hidden;
+  color:#3d5c73;
+  background:white;
+  border-radius:12px;
+  text-align:left;
+  text-decoration:none;
+  transition:transform .25s,box-shadow .25s;
+  scroll-margin-block:90px 12px
+}
+
+#smile-cards .sc-pair {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:2px;
+  background:#fff
+}
+
+#smile-cards .sc-half {
+  display:grid;
+  grid-template-rows:1fr auto;
+  background:#eef3f6
+}
+
+#smile-cards .sc-half img {
+  display:block;
+  width:100%;
+  height:auto;
+  align-self:center;
+  object-fit:contain;
+  margin:0;
+  border-radius:0
+}
+
+#smile-cards .sc-caption {
+  display:block;
+  text-align:center;
+  font-size:max(.76em,12px);
+  color:#496379;
+  letter-spacing:.1em;
+  line-height:2.2;
+  background:#eef3f6
+}
+
+#smile-cards .sc-half:last-child .sc-caption {
+  color:#8b5361;
+  background:#faf0f2
+}
+
+#smile-cards .sc-row {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:18px 16px;
+  line-height:1.6;
+  flex-wrap:wrap
+}
+
+#smile-cards .sc-title {
+  font-size:.98em;
+  letter-spacing:.02em;
+  font-weight:600;
+  white-space:nowrap
+}
+
+#smile-cards .sc-tag {
+  border-radius:99px;
+  padding:3px 10px;
+  color:#885362;
+  background:#f8ecef;
+  font-size:max(.76em,12px);
+  white-space:nowrap
+}
+
+#smile-cards .sc-open {
+  margin-left:auto;
+  color:#4d6b81;
+  font-size:max(.84em,13px);
+  white-space:nowrap
+}
+
+#smile-cards .sc-more,#case-gallery .sc-back {
+  display:flex;
+  width:fit-content;
+  margin:26px auto 0;
+  scroll-margin:84px 0 20px
+}
+
+#smile-cards :focus-visible,#case-gallery .sc-back:focus-visible {
+  outline:3px solid #52738d;
+  outline-offset:3px
+}
+
+#smile-cards [hidden] {
+  display:none!important
+}
+
+@media(hover:hover) {
+  #smile-cards .sc-case:hover {
+    transform:translateY(-4px);
+    box-shadow:0 10px 20px #3d5c7314
+  }
+  #smile-cards .sc-more:hover,#smile-cards .sc-tabs button[aria-pressed=false]:hover,#case-gallery .sc-back:hover {
+    background:#e7eff3;
+    border-color:#7e98aa
+  }
+}
+
+@media(max-width:960px) {
+  #smile-cards .sc-grid {
+    gap:12px
+  }
+  #smile-cards .sc-row {
+    padding:14px 10px;
+    gap:6px
+  }
+  #smile-cards .sc-tag {
+    padding:3px 7px
+  }
+}
+
+@media(max-width:810px) {
+  #smile-cards {
+    margin-top:24px
+  }
+  #smile-cards .sc-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px
+  }
+  #smile-cards .sc-tabs {
+    margin-bottom:22px
+  }
+}
+
+@media(max-width:640px) {
+  #smile-cards {
+    max-width:440px
+  }
+  #smile-cards .sc-grid {
+    grid-template-columns:1fr
+  }
+  #smile-cards .sc-tabs {
+    gap:6px;
+    margin-bottom:18px
+  }
+  #smile-cards .sc-tabs button {
+    padding:8px clamp(9px,3.6vw,18px);
+    min-height:42px
+  }
+  #smile-cards .sc-row {
+    padding:15px 14px;
+    gap:8px
+  }
+  #smile-cards .sc-more {
+    margin-top:18px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #smile-cards .sc-case,#smile-cards .sc-case:hover,#smile-cards .sc-tabs button,#smile-cards .sc-more,#case-gallery .sc-back {
+    transition:none;
+    transform:none
+  }
+}

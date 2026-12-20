@@ -1,0 +1,236 @@
+/* 小螢幕字級與閱讀設定 */
+/* Mobile reading sizes and a single-line masthead */
+@media screen and (max-width:740px) {
+  html,body,#mast,#mast * {
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%
+  }
+  body {
+    --base:15px;
+    font-size:var(--base);
+    line-height:1.65
+  }
+  body.large-type {
+    --base:16.5px
+  }
+  #mast .mast-inner {
+    height:auto;
+    min-height:54px;
+    display:flex;
+    flex-flow:row nowrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:6px;
+    padding:5px 0
+  }
+  #mast .mark,#mast .mark b,#mast .utility,#mast .utility>* {
+    white-space:nowrap;
+    word-break:keep-all;
+    overflow-wrap:normal;
+    flex:0 0 auto;
+    line-height:1.3
+  }
+  #mast .mark {
+    font-size:clamp(14px,4vw,16px);
+    letter-spacing:.015em;
+    gap:5px
+  }
+  #mast .mark svg {
+    width:28px;
+    height:31px;
+    flex:none
+  }
+  #mast .utility {
+    gap:4px
+  }
+  #mast .utility>* {
+    min-height:40px;
+    padding:5px 8px;
+    gap:4px;
+    font-size:13px
+  }
+  #mast .utility svg {
+    flex:none;
+    width:17px;
+    height:17px
+  }
+  #welcome {
+    padding-top:10px
+  }
+  .opener {
+    padding-block:18px 15px
+  }
+  .opening-copy h1 {
+    font-size:clamp(24px,6.65vw,30px);
+    letter-spacing:.02em;
+    line-height:1.3;
+    margin:6px 0
+  }
+  .opening-copy p {
+    font-size:.94em;
+    line-height:1.56;
+    max-width:22em;
+    margin:5px auto 11px
+  }
+  .opening-copy .primary {
+    font-size:.9em;
+    min-height:38px;
+    white-space:nowrap
+  }
+  .directory h2 {
+    font-size:1.15em
+  }
+  .shead h2 {
+    font-size:1.06em;
+    line-height:1.48
+  }
+  .lead {
+    font-size:.965em;
+    line-height:1.62
+  }
+  .body {
+    line-height:1.65
+  }
+  details.sub>summary,.card,.ck,.plain,.tip {
+    font-size:1em
+  }
+  .sb table,main table {
+    font-size:.94em;
+    line-height:1.62
+  }
+  .sb figcaption,main figcaption,.photo-note,.aside,.drag-help {
+    font-size:.87em;
+    line-height:1.55
+  }
+  .searchbar input {
+    font-size:16px
+  }
+  .searchbar input::placeholder {
+    font-size:14px
+  }
+  .filters button,.compare-mode button,.mini {
+    font-size:13px;
+    white-space:nowrap
+  }
+  #quiz-content h3 {
+    font-size:1.09em
+  }
+  #quiz .answer,#quiz #result p {
+    font-size:.97em;
+    line-height:1.55
+  }
+  main #brushing .brush-copy {
+    font-size:.97em;
+    line-height:1.6
+  }
+  main #brushing .brush-option {
+    font-size:clamp(12px,3.4vw,14px)
+  }
+  main #brushing .brush-label,main #brushing .brush-motion {
+    font-size:13px
+  }
+  body.large-type .action b {
+    font-size:15px
+  }
+  body.large-type .action small {
+    font-size:13px
+  }
+  .viewer-bar #image-title {
+    font-size:13px
+  }
+  .viewer-bar button {
+    flex:none;
+    white-space:nowrap;
+    font-size:13px
+  }
+}
+
+@media screen and (max-width:480px) {
+  #mast #size-up>span {
+    display:none
+  }
+  #mast #size-up {
+    min-width:46px
+  }
+  .filters {
+    gap:5px
+  }
+  .filters button {
+    font-size:clamp(12px,3.3vw,13px);
+    padding:6px clamp(5px,1.95vw,9px);
+    min-height:39px
+  }
+  .activities,body.large-type .activities {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:7px
+  }
+  .activities .action,body.large-type .activities .action {
+    position:relative;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    text-align:center;
+    padding:10px 3px
+  }
+  .activities .action b,body.large-type .activities .action b {
+    font-size:clamp(12px,3.3vw,14px);
+    line-height:1.45;
+    letter-spacing:0
+  }
+  body.large-type .activities .action b {
+    font-size:clamp(12px,3.5vw,14.5px)
+  }
+  .activities .action small,.activities .action>svg:last-child {
+    display:none
+  }
+  .swatches>span {
+    white-space:nowrap
+  }
+}
+
+@media screen and (max-width:359px) {
+  #mast .mast-inner {
+    width:calc(100% - 20px);
+    gap:3px
+  }
+  #mast .mark {
+    font-size:14px;
+    gap:4px
+  }
+  #mast .mark svg {
+    width:24px
+  }
+  #mast .utility>* {
+    padding:5px 6px;
+    font-size:12.5px
+  }
+  #mast .utility {
+    gap:1px
+  }
+  .filters {
+    gap:4px
+  }
+  .filters button {
+    font-size:12px;
+    padding-inline:5px
+  }
+  .body {
+    padding-inline:11px
+  }
+  .opening-copy h1 {
+    font-size:23px
+  }
+  .opener {
+    padding-inline:9px
+  }
+  .swatches>span {
+    font-size:11.5px
+  }
+  .activities,body.large-type .activities {
+    gap:5px
+  }
+  .activities .action b,body.large-type .activities .action b {
+    letter-spacing:-.025em
+  }
+}
